@@ -1,0 +1,99 @@
+BAZAR360 - CUSTOMER RFM DATA DICTIONARY
+=======================================
+
+Dataset: customer_rfm_analysis.csv
+Records: 999,949 customers
+Reference Date: 2024-01-01
+
+COLUMN DEFINITIONS
+------------------
+
+user_id:
+Unique customer identifier.
+
+recency:
+Number of calendar days between the customer's
+last recorded purchase and 2024-01-01.
+
+frequency:
+Number of transaction records associated with
+the customer. This is NOT a verified order count.
+
+monetary:
+Total gross sales attributed to the customer.
+Calculated as SUM(price * quantity).
+Currency is unspecified.
+
+recency_score:
+Customer recency score from 1 to 5.
+5 means more recent activity.
+
+frequency_score:
+Customer frequency score from 1 to 5.
+5 means more transaction records.
+
+monetary_score:
+Customer monetary score from 1 to 5.
+5 means higher gross sales.
+
+rfm_score:
+Concatenation of recency, frequency and
+monetary scores.
+
+segment:
+Customer segment assigned using predefined
+RFM scoring rules.
+
+IMPORTANT LIMITATIONS
+--------------------
+
+1. The source dataset is synthetic.
+2. Transaction records are not verified orders.
+3. No verified order ID is available.
+4. Monetary values are not confirmed BDT.
+5. The dataset covers calendar year 2023.
+6. RFM scores use quintile ranking.
+7. Equal raw values may receive different scores
+   because rank(method="first") breaks ties.
+8. RFM segments are analytical classifications,
+   not confirmed customer behaviour predictions.
+
+CUSTOMER SEGMENT SUMMARY
+------------------------
+
+File: customer_segment_summary.csv
+
+Contains one row per RFM customer segment.
+
+customer_count:
+Number of customers assigned to the segment.
+
+average_recency:
+Average days since the last recorded purchase.
+
+average_frequency:
+Average number of transaction records per customer.
+This is NOT verified order frequency.
+
+average_monetary:
+Average customer gross sales value.
+Currency is unspecified.
+
+customer_percentage:
+Percentage of all customers belonging to the segment.
+
+SEGMENT DISTRIBUTION
+--------------------
+
+Other: 456,925 customers (45.69%)
+Potential Loyalists: 150,792 customers (15.08%)
+Champions: 149,957 customers (15.00%)
+Loyal Customers: 134,023 customers (13.40%)
+At Risk: 83,519 customers (8.35%)
+New Customers: 24,733 customers (2.47%)
+
+Total: 999,949 customers.
+
+NOTE:
+Percentages may not total exactly 100% because
+they are rounded to two decimal places.

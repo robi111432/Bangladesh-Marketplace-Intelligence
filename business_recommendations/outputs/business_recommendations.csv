@@ -1,0 +1,7 @@
+﻿priority,area,finding,recommendation,suggested_kpi
+High,Customer Segmentation,Other represents 45.69% of customers,Investigate and subdivide the Other segment into more actionable customer groups,Customer conversion rate by subsegment
+High,Customer Retention,At Risk customers contribute 11.85% of revenue,Launch targeted win-back campaigns for At Risk customers,At Risk customer reactivation rate
+High,Customer Loyalty,Champions contribute 21.88% of revenue,Introduce VIP benefits and personalized retention campaigns,Champion retention rate
+Medium,Customer Acquisition,Potential Loyalists represent 15.08% of customers,Use loyalty incentives to encourage repeat purchases,Potential Loyalist conversion rate
+High,Customer Experience,29.37% of reviews are predicted negative,Investigate negative reviews and prioritize recurring complaints,Negative review share over time
+Medium,Logistics,Five courier companies report nationwide district coverage,Verify actual delivery availability and compare courier performance before selecting partners,On-time delivery rate by courier and district
