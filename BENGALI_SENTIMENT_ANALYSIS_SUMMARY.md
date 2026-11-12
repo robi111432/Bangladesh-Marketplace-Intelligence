@@ -89,3 +89,4 @@ The combined word- and character-level TF-IDF model achieved 76.05% test accurac
 
 ## 10. Key Technologies
 Python, Pandas, Scikit-learn, TF-IDF, Logistic Regression, Matplotlib, VS Code.
+- The test set was also used for subsequent diagnostic analysis and should not be considered an untouched external validation dataset.
