@@ -27,18 +27,40 @@ print(df[["company", "coverage_status"]].to_string(index=False))
 
 # Create company coverage comparison
 coverage_summary = df[
-    ["company", "coverage_status"]
+    [
+        "company",
+        "coverage_status",
+        "source_url",
+        "source_date",
+        "notes"
+    ]
 ].copy()
 
 coverage_summary["district_coverage"] = 64
 
-coverage_summary["upazila_coverage"] = [
-    None,
-    495,
-    493,
-    None,
-    491
-]
+reported_locality_count_map = {
+    "Pathao Courier": None,
+    "Steadfast Courier": 495,
+    "REDX": 493,
+    "eCourier": None,
+    "Paperfly": 491
+}
+
+reported_locality_unit_map = {
+    "Pathao Courier": "Not reported",
+    "Steadfast Courier": "Upazilas",
+    "REDX": "Sub-districts",
+    "eCourier": "Not reported",
+    "Paperfly": "Upazilas"
+}
+
+coverage_summary["reported_locality_count"] = (
+    coverage_summary["company"].map(reported_locality_count_map)
+)
+
+coverage_summary["reported_locality_unit"] = (
+    coverage_summary["company"].map(reported_locality_unit_map)
+)
 
 # Export comparison
 output_path = (
@@ -58,31 +80,42 @@ print("\nSaved to:", output_path)
 
 import matplotlib.pyplot as plt
 
-# Plot reported upazila coverage
+# Plot reported local administrative coverage
 chart_data = coverage_summary.dropna(
-    subset=["upazila_coverage"]
+    subset=["reported_locality_count"]
 ).copy()
 
 plt.figure(figsize=(10, 6))
 
 plt.bar(
     chart_data["company"],
-    chart_data["upazila_coverage"]
+    chart_data["reported_locality_count"]
 )
 
-plt.title("Reported Upazila Coverage by Courier Company")
+plt.title("Company-Reported Subdistrict / Upazila Coverage")
 plt.xlabel("Courier Company")
-plt.ylabel("Reported Upazilas")
+plt.ylabel("Reported local administrative units (company terminology)")
 
 plt.xticks(rotation=20)
 
-for i, value in enumerate(chart_data["upazila_coverage"]):
-    plt.text(i, value + 3, str(int(value)), ha="center")
+for i, (_, row) in enumerate(chart_data.iterrows()):
+    value = row["reported_locality_count"]
+    unit = row["reported_locality_unit"]
+    label = f"{int(value)} {unit}"
+    plt.text(i, value + 3, label, ha="center")
 
-plt.tight_layout()
+plt.figtext(
+    0.5,
+    0.01,
+    "Note: Company-stated geographic units differ; figures may not be directly comparable.",
+    ha="center",
+    fontsize=9
+)
+
+plt.tight_layout(rect=[0, 0.04, 1, 1])
 
 chart_path = (
-    data_folder / "courier_upazila_coverage.png"
+    data_folder / "courier_reported_locality_count.png"
 )
 
 plt.savefig(chart_path, dpi=300, bbox_inches="tight")
@@ -94,8 +127,8 @@ coverage_summary["evidence_status"] = (
     "Company-reported; not independently verified"
 )
 
-coverage_summary["upazila_data_status"] = (
-    coverage_summary["upazila_coverage"]
+coverage_summary["reported_locality_data_status"] = (
+    coverage_summary["reported_locality_count"]
     .apply(
         lambda value:
         "Reported figure available"

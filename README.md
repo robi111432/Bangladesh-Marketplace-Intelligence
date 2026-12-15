@@ -35,7 +35,7 @@ The project combines three analytical modules:
 
 ### 1. Customer Segmentation Analysis
 
-Performed RFM analysis on a synthetic dataset containing 999,949 customer records.
+Performed RFM analysis on a synthetic dataset containing 999,949 distinct customer IDs.
 
 Six analytical segments were identified:
 
@@ -54,6 +54,8 @@ Six analytical segments were identified:
 - Transaction records are not verified orders.
 - Frequency represents transaction-record counts, not verified order counts.
 - Monetary values are not confirmed to be BDT or any other specific currency.
+- "New Customers" is an RFM-based proxy using recent activity and a single recorded transaction; customer tenure and acquisition dates are not verified.
+- Quintile scoring uses rank(method="first"), so customers with identical raw values may receive different scores.
 - RFM segments are analytical classifications, not predictions of future customer behavior.
 
 The analysis demonstrates the RFM methodology and should not be interpreted as actual Bangladesh marketplace performance.
@@ -91,6 +93,7 @@ A stratified 80/20 train-test split was used with random state 42.
 **Limitations:**
 
 - The model has not undergone independent external validation.
+- The held-out test split was also used for diagnostic analysis, so the reported metrics should be interpreted as internal evaluation rather than independent validation.
 - Predictions may be affected by informal Bengali language, spelling variations, sarcasm, and context.
 - Predicted sentiment categories are not manually verified opinions.
 - Review records have not been linked to individual RFM customers.
@@ -105,7 +108,7 @@ Compared reported delivery coverage information for five courier companies:
 - eCourier
 - Paperfly
 
-Additional reported upazila or sub-district coverage figures include:
+Additional company-reported locality figures (using different geographic units) include:
 
 - Steadfast: 495
 - REDX: 493
@@ -152,6 +155,10 @@ The project demonstrates analytical techniques that can support future work in:
 
 Actual business decisions require validation using verified customer, transaction, review, and delivery data.
 
+## Data Sources and Attribution
+
+Dataset origins, DOIs, licences, attribution details, and instructions for obtaining the raw datasets are documented in [documentation/data_sources.md](documentation/data_sources.md).
+
 ## Project Structure
 Bangladesh_Marketplace_Intelligence/
 ├── business_recommendations/
@@ -162,6 +169,7 @@ Bangladesh_Marketplace_Intelligence/
 │   ├── data_dictionary/
 │   └── processed/
 ├── documentation/
+│   └── data_sources.md
 ├── powerbi/
 ├── python/
 ├── retail_network_intelligence/
@@ -176,10 +184,44 @@ Note: The `sql/` directory is currently empty. SQL/PostgreSQL database analysis 
 
 ## Project Status
 
-The core RFM analysis, Bengali sentiment classification, courier coverage research, business recommendations, and Power BI dashboard have been developed.
-
-Final portfolio preparation and cross-project audit remain ongoing.
+The project includes completed RFM analysis, Bengali sentiment classification, courier coverage research, business recommendations, and a Power BI dashboard. Analytical limitations and data-source qualifications are documented throughout the project.
 
 ## AI Assistance Disclosure
 
 AI assistance was used during project planning, coding support, debugging, documentation, and validation. Project claims and reported results should be understood in the context of the available implementation and audit evidence.
+
+
+
+
+
+
+
+
+
+
+
+## Setup and Reproducibility
+
+### Python Environment
+
+Install dependencies with `python -m pip install -r requirements.txt`.
+
+Source datasets are not included. See [Data Sources](documentation/data_sources.md) for attribution and expected file locations.
+
+Python scripts are in the `python/` directory. Not every script generates a saved output file.
+
+### Power BI Dashboard Refresh
+
+The Power BI report requires four processed CSV files in `data/processed/`: `monthly_sales_kpis.csv`, `regional_sales_summary.csv`, `category_sales_summary.csv`, and `customer_segment_summary.csv`.
+
+In Power BI Desktop, update the `pProjectRoot` parameter to the local project root folder, then refresh the report.
+
+To regenerate the three sales summary CSV files, open PowerShell in the project root and run the scripts in this order:
+
+```powershell
+python .\python\13_monthly_sales_analysis.py
+python .\python\14_regional_sales_analysis.py
+python .\python\15_category_sales_analysis.py
+```
+
+These scripts process the source transaction dataset and write their respective CSV files to `data/processed/`. The RFM analysis script generates `customer_segment_summary.csv` separately.

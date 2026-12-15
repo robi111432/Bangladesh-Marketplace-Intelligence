@@ -1,6 +1,7 @@
 import pandas as pd
 
-file_path = r"C:\Users\ROBI\Downloads\Job\Project 1-Bangladesh_Marketplace_Intelligence\data\raw\transactions\extracted\transactions_10M.csv"
+from pathlib import Path
+file_path = Path(__file__).resolve().parents[1] / "data" / "raw" / "transactions" / "extracted" / "transactions_10M.csv"
 
 chunk_size = 500_000
 

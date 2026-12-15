@@ -1,6 +1,9 @@
-import pandas as pd
+﻿import pandas as pd
+from pathlib import Path
 
-file_path = r"C:\Users\ROBI\Downloads\Job\Project 1-Bangladesh_Marketplace_Intelligence\data\raw\transactions\extracted\transactions_10M.csv"
+project_root = Path(__file__).resolve().parents[1]
+file_path = project_root / "data" / "raw" / "transactions" / "extracted" / "transactions_10M.csv"
+output_path = project_root / "data" / "processed" / "category_sales_summary.csv"
 
 category_data = {}
 
@@ -25,37 +28,49 @@ for chunk in pd.read_csv(
             category_data[category] = {
                 "records": 0,
                 "units_sold": 0,
-                "gross_sales": 0,
-                "total_price": 0
+                "gross_sales": 0.0,
+                "total_price": 0.0
             }
 
         category_data[category]["records"] += int(row["records"])
         category_data[category]["units_sold"] += int(row["units_sold"])
-        category_data[category]["gross_sales"] += int(row["gross_sales"])
-        category_data[category]["total_price"] += int(row["total_price"])
+        category_data[category]["gross_sales"] += float(row["gross_sales"])
+        category_data[category]["total_price"] += float(row["total_price"])
 
-result = pd.DataFrame.from_dict(
-    category_data,
-    orient="index"
-)
+rows = []
 
-result["average_price_per_record"] = (
-    result["total_price"] / result["records"]
-)
+for category, values in category_data.items():
+    records = values["records"]
 
-result = result.sort_values(
-    "gross_sales",
+    rows.append({
+        "category": category,
+        "transaction_records": records,
+        "units_sold": values["units_sold"],
+        "total_gross_sales": values["gross_sales"],
+        "avg_unit_price": (
+            values["total_price"] / records if records else 0
+        ),
+        "avg_quantity_per_record": (
+            values["units_sold"] / records if records else 0
+        )
+    })
+
+result = pd.DataFrame(rows).sort_values(
+    "total_gross_sales",
     ascending=False
 )
 
+result.to_csv(output_path, index=False, float_format="%.2f")
+
 print("\nCATEGORY SALES ANALYSIS")
 print("--------------------------------")
-print(result.to_string())
+print(result.to_string(index=False))
 
 print("\nHighest gross sales category:")
-print(result["gross_sales"].idxmax())
+print(result.iloc[0]["category"])
 
 print("\nLowest gross sales category:")
-print(result["gross_sales"].idxmin())
+print(result.iloc[-1]["category"])
 
+print(f"\nCSV saved to: {output_path}")
 print("\nAnalysis completed.")

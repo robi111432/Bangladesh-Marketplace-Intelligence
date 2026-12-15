@@ -1,4 +1,4 @@
-BAZAR360 - CUSTOMER RFM DATA DICTIONARY
+BANGLADESH MARKETPLACE INTELLIGENCE - CUSTOMER RFM DATA DICTIONARY
 =======================================
 
 Dataset: customer_rfm_analysis.csv
@@ -57,6 +57,10 @@ IMPORTANT LIMITATIONS
    because rank(method="first") breaks ties.
 8. RFM segments are analytical classifications,
    not confirmed customer behaviour predictions.
+9. "New Customers" is an RFM-based proxy defined by
+   recency_score = 5 and frequency_score = 1.
+   It does not confirm customer tenure, first purchase
+   date, or actual customer acquisition date.
 
 CUSTOMER SEGMENT SUMMARY
 ------------------------

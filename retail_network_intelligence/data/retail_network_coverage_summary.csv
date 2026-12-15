@@ -1,6 +1,6 @@
-﻿company,coverage_status,district_coverage,upazila_coverage
-Pathao Courier,64 districts,64,
-Steadfast Courier,64 districts; 495 upazilas,64,495.0
-REDX,64 districts; 493 sub-districts,64,493.0
-eCourier,64 districts,64,
-Paperfly,64 districts; 491 upazilas,64,491.0
+﻿company,coverage_status,source_url,source_date,notes,district_coverage,reported_locality_count,reported_locality_unit
+Pathao Courier,64 districts,https://www.pathao.com/courier/,2026-11-11,Official nationwide coverage claim,64,,Not reported
+Steadfast Courier,64 districts; 495 upazilas,https://www.steadfast.com.bd/coverage,2026-11-11,Official coverage page,64,495.0,Upazilas
+REDX,64 districts; 493 sub-districts,https://redx.com.bd/,2026-11-11,Official nationwide coverage claim,64,493.0,Sub-districts
+eCourier,64 districts,https://ecourier.com.bd/coverage-map/,2026-11-11,Official coverage map,64,,Not reported
+Paperfly,64 districts; 491 upazilas,https://paperfly.com.bd/,2026-11-11,Official nationwide coverage claim,64,491.0,Upazilas

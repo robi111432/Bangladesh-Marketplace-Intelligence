@@ -82,6 +82,7 @@ The analysis can help e-commerce businesses:
 - Informal Bengali language and spelling variations can affect classification.
 - Sarcasm and context-dependent expressions remain challenging.
 - The model has not yet undergone independent external validation.
+- The test set was also used for subsequent diagnostic analysis and should not be considered an untouched external validation dataset.
 - Predictions are estimates and should not be treated as verified customer opinions.
 
 ## 9. Conclusion
@@ -89,4 +90,3 @@ The combined word- and character-level TF-IDF model achieved 76.05% test accurac
 
 ## 10. Key Technologies
 Python, Pandas, Scikit-learn, TF-IDF, Logistic Regression, Matplotlib, VS Code.
-- The test set was also used for subsequent diagnostic analysis and should not be considered an untouched external validation dataset.

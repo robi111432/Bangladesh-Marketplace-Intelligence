@@ -1,6 +1,7 @@
 import pandas as pd
 
-file_path = r"C:\Users\ROBI\Downloads\Job\Project 1-Bangladesh_Marketplace_Intelligence\data\raw\transactions\extracted\transactions_10M.csv"
+from pathlib import Path
+file_path = Path(__file__).resolve().parents[1] / "data" / "raw" / "transactions" / "extracted" / "transactions_10M.csv"
 
 reference_date = pd.Timestamp("2024-01-01")
 
@@ -184,16 +185,10 @@ print(
 )
 
 
-import os
+output_folder = Path(__file__).resolve().parents[1] / "data" / "processed"
+output_folder.mkdir(parents=True, exist_ok=True)
 
-output_folder = "../data/processed"
-
-os.makedirs(output_folder, exist_ok=True)
-
-output_file = os.path.join(
-    output_folder,
-    "customer_rfm_analysis.csv"
-)
+output_file = output_folder / "customer_rfm_analysis.csv"
 
 rfm.to_csv(
     output_file,
@@ -227,7 +222,7 @@ print("\nCUSTOMER SEGMENT SUMMARY")
 print(segment_summary.to_string(index=False))
 
 segment_summary.to_csv(
-    "../data/processed/customer_segment_summary.csv",
+    output_folder / "customer_segment_summary.csv",
     index=False
 )
 

@@ -1,5 +1,4 @@
-
-BAZAR360 — DATA PROCESSING ARCHITECTURE
+BANGLADESH MARKETPLACE INTELLIGENCE - DATA PROCESSING ARCHITECTURE
 =======================================
 
 Project: Bangladesh Marketplace Intelligence
